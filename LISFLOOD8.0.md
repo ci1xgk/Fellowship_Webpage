@@ -1,7 +1,7 @@
 
 ## LISFLOOD-FP8.0 
 
-Initially developed by the [University of Bristol](http://www.bristol.ac.uk/geography/research/hydrology/models/lisflood/), the LISFLOOD-FP hydrodynamic modelling framework has undergone many developments. It include solvers of the 2D (invicid) shallow water equations with various mathematical and/or numerical complexities for raster-formatted hydraulic simulations. 
+Initially developed by the [University of Bristol](http://www.bristol.ac.uk/geography/research/hydrology/models/lisflood/), the LISFLOOD-FP hydrodynamic modelling framework has undergone many developments. It include solvers of the 2D shallow water equations with various mathematical and/or numerical complexities for raster-formatted hydraulic simulations. 
 
 The local inertia solver, known as the ACC solver, is widely used to simulate floods with gradually-varying, subcritical flow over sufficiently rough surfaces with Manning’s coefficient of at least 0.03. It has a version with CPU-specific optimisations and enhanced with a subgrid channel model ([Neal et al., 2012](https://agupubs.onlinelibrary.wiley.com/doi/10.1029/2012WR012514), [2018](https://www.sciencedirect.com/science/article/pii/S1364815217307478)). 
 
@@ -40,6 +40,14 @@ LISFLOOD-FP8.2 include a new GPU-parallelised adaptive FV1/DG2 solvers that run 
 ### DG2-RANS-k-ε solver with GPU acceletation to simulate viscous turbulent shallow vortical flows
 
 A turbulent shallow vortical flow simulator has also been added to LISLFOOD-FP. It adapts the DG2 numerical method to solve Reynolds-Average Navier-Stokes (RANS) Equations close by the two-equation k-ε turbulence model. It can be run on a multicore CPU or on the GPU. See [Kesserwani et al. 2025](https://drive.google.com/file/d/1x_8bgTIGzJzF_qTEDYUzbu82NsGrxpev/view?usp=sharing) for detailed description of the technical underpinning of the "DG2-RANS-k-ε turbulent flow solver" and the "DG2-RANS laminar flow solver". Further guidance as to how to run these solvers on LISFLOOD-FP is available in the section: [*"Using the DG2-RANS-k-ε solver in LISFLOOD-FP"*](DG2_RANS.md).
+
+### LISFLOOD-FP 8.3 faster flood simulation on NVIDIA GPUs and runs on an Apple Metal back end
+
+Optimised CUDA code and enabling runs on Apple Metal back end for FV1-GPU. Details in [here](https://github.com/ihaseeburrehman/LISFLOOD-FP-8.3). 
+
+### DG2-SWE and DG2-ADE LISFLOOD-FP solvers for enviromental modelling applications
+
+New DG2 solver of the Advection-dispersion equation (ADE) with demontrations of its merit alongside DG2-SWE for enviromental modelling applications ([Kesserwani and Sun, 2026](https://www.tandfonline.com/doi/full/10.1080/28375807.2026.2725227)), and application to predict solute mixing processes supported by lab experiments (Sun et al., 2027; in review). 
 
 
 The rest of this page includes instructions on how to download, install and run the code of LISFLOOD-FP 8.0-8.2, for using the uniform grid invicid DG2-SWE and FV1-SWE solvers. These same instructions will also be needed to set-up the adaptive SWE solvers and the DG2-RANS-k-ε turbulent flow and DG2-RANS laminar flow solvers.  
